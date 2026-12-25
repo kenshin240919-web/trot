@@ -11,7 +11,7 @@
 - 배포: `main`에 push하면 `.github/workflows/pages.yml`이 빌드·검사 뒤 GitHub Pages로 올림 (저장소 kenshin240919-web/trot, 공개). 도메인은 Cloudflare DNS `trot` CNAME → kenshin240919-web.github.io
 
 ## 자주 바꾸는 것 (`build.mjs`의 `SITE`, 바꾼 뒤 `node build.mjs && node check.mjs`)
-- **카카오톡 채널**: `kakao: 'https://pf.kakao.com/_채널코드'` (끝에 `/friend`를 붙이지 않음). 비어 있으면 채널 버튼은 '준비 중 + 달력 알림' 창을 띄움. 사주 채널(`_rrxoFX`)은 쓰지 않음
+- **카카오톡 채널**: '트롯응원석' `https://pf.kakao.com/_UwxdkX` (12/25 개설, 관리자센터 business.kakao.com, 프로필 그림 `channel/profile.png`). 바꿀 때는 `kakao: 'https://pf.kakao.com/_채널코드'` (끝에 `/friend`를 붙이지 않음). 비어 있으면 채널 버튼은 '준비 중 + 달력 알림' 창을 띄움. 사주 채널(`_rrxoFX`)은 쓰지 않음
 - **투표가 열리면**: `vote: 'open'`, `voteUrl: '공식 투표 주소'`. 끝나면 `vote: 'closed'`
 - `checked`: 공식 정보를 다시 확인한 날
 - 방송 뒤: 공식 '방송클립'을 보고 `singers.mjs`의 `stages`에 `[회차, 노래, 클립 번호]` 추가, 새 회차는 `build.mjs`의 `EPISODES`에 클립 주소의 회차 번호 추가

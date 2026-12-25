@@ -8,7 +8,7 @@ const TV = 'https://broadcast.tvchosun.com/broadcast/program/2/C202600121';
 const SITE = {
   name: '트롯응원석', origin: 'https://trot.guidejung.com',
   // 카카오톡 채널 홈 주소. 예: 'https://pf.kakao.com/_abcde'  비어 있으면 채널 버튼은 '준비 중' 안내와 방송 알림을 보여 줌
-  kakao: '',
+  kakao: 'https://pf.kakao.com/_UwxdkX',
   // 투표 상태: 'before'(열리기 전) | 'open'(진행 중) | 'closed'(끝남). open이면 voteUrl에 공식 투표 주소를 넣음
   vote: 'before', voteUrl: '',
   checked: '2026-12-25',   // 공식 정보를 확인한 날
@@ -184,7 +184,7 @@ ${s.video ? `<p>${ext(`${TV}/bbs/11854/C202600121_7/${s.video}.cstv`, `${show} �
 
 // ---------- 고정 페이지·기타 ----------
 const simple = (p, title, desc, html, index = true) => page(p, {title, desc, index, body: `<article class="wrap doc"><h1>${title}</h1>${html}</article>`});
-simple('/alarm/', '방송 알림 받기', '미스터트롯4 방송 시간을 휴대폰 달력에 넣는 방법입니다.', `<p class="lead">카톡 채널을 준비하는 동안, 휴대폰 달력으로 방송 시간을 알려드려요. 매주 목요일 밤 9시 50분에 알림이 울려요.</p><p><a class="plain" href="/mistertrot4.ics" download>달력에 방송 알림 넣기</a></p>`, false);
+simple('/alarm/', '방송 알림 받기', '미스터트롯4 방송 시간을 휴대폰 달력에 넣는 방법입니다.', `<p class="lead">휴대폰 달력으로 방송 시간을 알려드려요. 매주 목요일 밤 9시 50분에 알림이 울려요.</p><p><a class="plain" href="/mistertrot4.ics" download>달력에 방송 알림 넣기</a></p>`, false);
 simple('/about/', '사이트 소개', `${SITE.name} 운영 원칙입니다.`, `<p class="lead">${SITE.name}은 미스터트롯4 투표를 찾는 시청자가 공식 투표 화면으로 바로 갈 수 있게 돕는 안내 사이트예요.</p><ul><li>TV CHOSUN과 관련 없는 비공식 사이트예요.</li><li>투표를 받지 않고, 회원가입이나 개인정보도 요구하지 않아요.</li><li>참가자 정보는 방송사 공식 페이지에서, 지난 시즌 투표 방식은 언론 보도에서 확인해요.</li><li>발표되지 않은 일정은 발표 전이라고 적어요.</li></ul><p>이 사이트는 Google 애드센스 광고를 실을 수 있어요.</p><p>틀린 내용이 있으면 <a href="${SITE.contact}">문의 페이지</a>로 알려 주세요.</p>`);
 simple('/privacy/', '개인정보 처리방침', '방문자 정보 처리와 광고 쿠키 안내입니다.', `<h2>수집하는 정보</h2><p>회원가입이 없고 이름, 연락처를 받지 않아요. ‘내 가수’와 글자 크기는 지금 쓰는 기기 안에만 저장돼요. 호스팅 업체와 글꼴을 제공하는 Google은 접속 기록(IP 주소 등)을 처리할 수 있어요.</p><h2>광고와 쿠키</h2><p>Google 등 광고 업체는 쿠키로 이 사이트와 다른 사이트의 방문 기록을 바탕으로 광고를 보여 줄 수 있어요. 맞춤 광고는 ${ext('https://adssettings.google.com/', 'Google 광고 설정')}에서 끌 수 있어요.</p>${SITE.ga ? '<h2>방문 통계</h2><p>Google Analytics로 방문 페이지와 기기 종류를 이름 없이 집계해요.</p>' : ''}<h2>외부 사이트</h2><p>투표, 영상, 카카오톡 버튼을 누르면 외부 사이트로 이동하고, 그곳의 방침이 적용돼요.</p><h2>문의</h2><p><a href="${SITE.contact}">문의 페이지</a></p>`);
 write('/404.html', '');
