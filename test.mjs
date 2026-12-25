@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {chosung, matches, nextAir, left} from './static/core.js';
+import {SINGERS} from './singers.mjs';
+const kst = s => Date.parse(s + '+09:00');
+assert.equal(chosung('박지후'), 'ㅂㅈㅎ');
+assert.ok(matches('ㅂㅈ', '박지후') && matches('지후', '박지후') && matches('배우', '문종원', '배우') && !matches('ㄱ', '박지후'));
+assert.equal(left(nextAir(kst('2026-12-25T10:00:00')).ms), '6일 12:00:00');
+assert.equal(left(nextAir(kst('2026-12-31T21:59:59')).ms), '00:00:01');
+assert.ok(nextAir(kst('2026-12-31T22:00:00')).live && nextAir(kst('2027-01-01T00:29:59')).live && !nextAir(kst('2027-01-01T00:30:00')).live);
+assert.equal(SINGERS.length, 87);
+assert.equal(SINGERS.filter(s => s.pro).length, 29);
+assert.equal(new Set(SINGERS.map(s => s.slug)).size, 87, '주소가 겹치는 참가자');
+assert.ok(SINGERS.every(s => !/[\s&?#%/]/.test(s.slug)), '주소에 못 쓰는 글자');
+console.log('검사 통과');
