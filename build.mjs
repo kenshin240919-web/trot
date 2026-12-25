@@ -14,7 +14,7 @@ const SITE = {
   checked: '2026-12-25',   // 공식 정보를 확인한 날
   contact: 'https://life.guidejung.com/contact/',
   adsense: 'ca-pub-3087515825675332', ga: '', verify: {'google-site-verification': '', 'naver-site-verification': '04f3defcb8f61c6d4a7687f689d6c69dc88265dc', 'msvalidate.01': '94FB5F5FCBAB10DABDC0256A035F8369'},
-  daumPin: '#DaumWebMasterTool:1419dce61cdb0cb13f6e9c08c079e75562df2f96713df82b36318831488025fa:eTPF54DGjhfRYhIYZmI2MQ==',   // robots.txt 마지막 줄
+  daumPin: '#DaumWebMasterTool:40814248f5af40bf0d3ab4e30be3eeab63ecce4880b7f6bc6ba302728c40542e:eTPF54DGjhfRYhIYZmI2MQ==',   // robots.txt 마지막 줄
 };
 if (!['before', 'open', 'closed'].includes(SITE.vote)) throw Error('SITE.vote 값이 틀렸습니다');
 if (SITE.vote === 'open' && !SITE.voteUrl) throw Error("vote를 'open'으로 바꾸면 voteUrl에 공식 투표 주소가 필요합니다");
