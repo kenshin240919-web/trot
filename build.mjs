@@ -13,7 +13,8 @@ const SITE = {
   vote: 'before', voteUrl: '',
   checked: '2026-12-25',   // 공식 정보를 확인한 날
   contact: 'https://life.guidejung.com/contact/',
-  adsense: 'ca-pub-3087515825675332', ga: '', verify: {'google-site-verification': '', 'naver-site-verification': '', 'msvalidate.01': ''},
+  adsense: 'ca-pub-3087515825675332', ga: '', verify: {'google-site-verification': '', 'naver-site-verification': '04f3defcb8f61c6d4a7687f689d6c69dc88265dc', 'msvalidate.01': '94FB5F5FCBAB10DABDC0256A035F8369'},
+  daumPin: '#DaumWebMasterTool:1419dce61cdb0cb13f6e9c08c079e75562df2f96713df82b36318831488025fa:eTPF54DGjhfRYhIYZmI2MQ==',   // robots.txt 마지막 줄
 };
 if (!['before', 'open', 'closed'].includes(SITE.vote)) throw Error('SITE.vote 값이 틀렸습니다');
 if (SITE.vote === 'open' && !SITE.voteUrl) throw Error("vote를 'open'으로 바꾸면 voteUrl에 공식 투표 주소가 필요합니다");
@@ -192,7 +193,7 @@ page('/404.html', {title: '없는 페이지예요', desc: '주소를 다시 확�
 
 write('/mistertrot4.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//trot.guidejung.com//KO', 'BEGIN:VEVENT', 'UID:mistertrot4@trot.guidejung.com', 'DTSTAMP:20261225T000000Z', 'DTSTART:20261231T130000Z', 'DURATION:PT2H', 'RRULE:FREQ=WEEKLY;COUNT=10', 'SUMMARY:미스터트롯4 방송 (TV CHOSUN)', `URL:${SITE.origin}/`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:미스터트롯4 10분 뒤 시작', 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'));
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p => `<url><loc>${url(p)}</loc><lastmod>${SITE.checked}</lastmod></url>`).join('')}</urlset>\n`);
-write('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);
+write('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n${SITE.daumPin ? SITE.daumPin + '\n' : ''}`);
 write('/ads.txt', `google.com, ${SITE.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 write('/CNAME', live + '\n');
 write('/.nojekyll', '');
