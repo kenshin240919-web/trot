@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '20 21 * * *'   # 매일 아침 6시 20분(한국): 재방송 편성표를 다시 읽어 올림
 permissions:
   contents: read
   pages: write
@@ -21,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Read TV schedule
+        run: node schedule.mjs || echo '::warning::편성표를 읽지 못해 저장된 schedule.json으로 만듭니다'
       - name: Build site
         run: node build.mjs && node check.mjs
       - uses: actions/configure-pages@v5

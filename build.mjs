@@ -1,5 +1,5 @@
 // 트롯응원석 정적 사이트: node build.mjs → dist/   (참가자는 singers.mjs, 화면 동작은 static/app.js)
-import {mkdirSync, writeFileSync, rmSync, cpSync} from 'node:fs';
+import {readFileSync, mkdirSync, writeFileSync, rmSync, cpSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {SINGERS} from './singers.mjs';
 execFileSync(process.execPath, ['test.mjs'], {stdio: 'inherit'});
@@ -57,7 +57,7 @@ const EPISODES = {1: 33445, 2: 34420};
 for (const s of SINGERS) for (const [ep] of s.stages) if (!EPISODES[ep]) throw Error(`${s.name}: ${ep}회 번호가 EPISODES에 없습니다`);
 
 // ---------- 공통 틀 ----------
-const NAV = [['/vote/', '투표하기'], ['/singers/', '참가자 87팀'], ['/guide/', '투표방법'], ['/text-vote/', '문자투표'], ['/misstrot4/', '미스트롯4'], ['/faq/', '자주 묻는 질문']];
+const NAV = [['/vote/', '투표하기'], ['/singers/', '참가자 87팀'], ['/guide/', '투표방법'], ['/rerun/', '재방송'], ['/text-vote/', '문자투표'], ['/misstrot4/', '미스트롯4'], ['/faq/', '자주 묻는 질문']];
 const live = new URL(SITE.origin).host;
 const ads = `<script>/* 공개 주소에서만, 사람이 연 화면에만 광고를 부름 (cal과 같은 기준) */(function(){if(location.hostname!=='${live}'||navigator.webdriver||/HeadlessChrome|Lighthouse|PhantomJS|Puppeteer|Playwright|Selenium|bot\\b|crawl|spider|slurp/i.test(navigator.userAgent))return;var c=/(?:^|; )gj_cc=([A-Z0-9]{2})/.exec(document.cookie);if(c&&c[1]!=='KR'&&c[1]!=='XX')return;var d=0,ok=!!document.referrer;function go(){if(d||!ok)return;d=1;var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}';document.head.appendChild(s);}if(!ok){var ev=['wheel','touchmove','pointermove','pointerdown','touchstart','keydown'],u=function(e){if(!e.isTrusted)return;ok=1;ev.forEach(function(n){removeEventListener(n,u,true);});go();};ev.forEach(function(n){addEventListener(n,u,{capture:true,passive:true});});}go();})()</script>`;
 const ga = SITE.ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga}');</script>` : '';
@@ -123,12 +123,14 @@ const SRC = {
   semi: ['스포츠경향, 미스트롯4 준결승 문자투표 안내 (2026.2.24)', 'https://sports.khan.co.kr/article/202602241826003'],
   final: ['스포츠경향, 미스트롯4 결승 점수 안내 (2026.3.4)', 'https://sports.khan.co.kr/article/202603041638003'],
   tv: ['TV CHOSUN 미스터트롯4 공식 홈페이지', `${TV}.cstv`],
+  sched: ['TV CHOSUN 공식 편성표', 'https://broadcast.tvchosun.com/onair/schedule/today.cstv'],
+  vod: ['TV CHOSUN 미스터트롯4 다시보기', `${TV}/vod.cstv`],
   wiki: ['위키트리, 미스터트롯4 첫 방송 안내 (2026.12.17)', 'https://www.wikitree.co.kr/articles/1184208'],
 };
-function guide(p, name, {title, desc, lead, html, faq, src}) {
+function guide(p, name, {title, desc, lead, first = pair, html, faq, src}) {
   const list = [['홈', '/'], [name, p]];
   page(p, {title, desc, ld: [crumbLd(list), ...(faq ? [faqLd(faq)] : [])],
-    body: `${crumbs(list)}<article class="wrap doc"><h1>${name}</h1><p class="lead">${lead}</p>${pair}${html}${longVote}${faq ? `<h2>자주 묻는 질문</h2>${faqHtml(faq)}` : ''}<h2>확인한 자료</h2><ul class="src">${src.map(k => `<li>${ext(SRC[k][1], SRC[k][0])}</li>`).join('')}</ul></article>${talkBand}`});
+    body: `${crumbs(list)}<article class="wrap doc"><h1>${name}</h1><p class="lead">${lead}</p>${first}${html}${longVote}${faq ? `<h2>자주 묻는 질문</h2>${faqHtml(faq)}` : ''}<h2>확인한 자료</h2><ul class="src">${src.map(k => `<li>${ext(SRC[k][1], SRC[k][0])}</li>`).join('')}</ul></article>${talkBand}`});
 }
 guide('/vote/', '미스터트롯4 투표하기', {
   title: '미스터트롯4 투표하기, 지금 되는지 확인', desc: '미스터트롯4 투표가 지금 열려 있는지, 어디서 하는지, 가짜 투표를 어떻게 피하는지 정리했습니다.', lead: STATE.line, src: ['tv', 'week2'],
@@ -153,11 +155,27 @@ guide('/misstrot4/', '미스트롯4 투표', {
   html: `<h2>미스트롯4 때는 이렇게 했어요</h2><div class="tbl"><table><tr><th>온라인 투표</th><td>네이버에서 하루 한 번, 5명에게</td></tr><tr><th>문자투표</th><td>준결승과 결승 생방송 중 #4560으로, 한 통 100원</td></tr><tr><th>결승 점수</th><td>온라인 투표 400점, 문자투표 1,000점</td></tr></table></div>
 <h2>미스트롯4와 미스터트롯4는 달라요</h2><p>미스트롯은 여성 가수, 미스터트롯은 남성 가수가 겨루는 프로그램이에요. 지금 투표를 기다리는 쪽은 미스터트롯4예요. <a href="/vote/">미스터트롯4 투표가 열렸는지 보기</a></p>`});
 
+// 재방송: schedule.json(공식 편성표, 매일 아침 GitHub에서 다시 읽음). 끝난 방송은 app.js가 숨김
+const TVS = JSON.parse(readFileSync('schedule.json', 'utf8'));
+const clock = t => {const h = +t.slice(0, 2), m = +t.slice(2); return `${h < 6 ? '새벽' : h < 12 ? '오전' : h < 18 ? '오후' : '밤'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}`;};
+const dayName = d => {const x = new Date(d + 'T00:00:00Z'); return `${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일 ${'일월화수목금토'[x.getUTCDay()]}요일`;};
+const endMs = r => Date.parse(`${r.date}T${r.end.slice(0, 2)}:${r.end.slice(2)}:00+09:00`) + (r.end <= r.start ? 864e5 : 0);
+const airing = r => !r.rerun && r.ch === 'TV CHOSUN' ? '본방송' : '재방송';
+const schedDay = dayName(TVS.checked).replace(/ .요일/, '');
+const timetable = `<div class="tv" data-tv>${[...new Set(TVS.rows.map(r => r.date))].map((d, i) => `${i === 2 ? pair : ''}<section><h2>${dayName(d)}</h2><ul>${TVS.rows.filter(r => r.date === d).map(r => `<li data-end="${endMs(r)}"><b>${clock(r.start)}</b><span>${r.ch.replace('TV CHOSUN', 'TV조선')}<i>${r.ep}회 ${airing(r)}</i></span><small>${clock(r.end)}까지</small></li>`).join('')}</ul></section>`).join('')}</div>
+<p class="none" data-tv-none hidden>남은 방송 시간이 없어요. ${ext(SRC.sched[1], 'TV CHOSUN 공식 편성표')}에서 확인하세요.</p><p class="note">${schedDay}에 확인한 공식 편성표예요. 끝난 방송은 목록에서 빠져요. 방송사 사정으로 시간이 바뀔 수 있어요.</p>`;
+guide('/rerun/', '미스터트롯4 재방송 시간', {
+  title: '미스터트롯4 재방송 시간표, 다시보기 되는 곳', desc: '미스터트롯4 재방송을 언제 어느 채널에서 하는지 날짜별로 확인하세요. TV조선, TV조선2, TV조선3 편성과 다시보기 되는 곳을 모았습니다.', lead: '오늘부터 일주일 동안 TV로 볼 수 있는 시간이에요.', first: timetable, src: ['sched', 'vod'],
+  html: `<h2>채널이 헷갈리면</h2><p>TV조선2와 TV조선3은 TV조선과 다른 채널이에요. 번호는 가입한 통신사마다 달라요. 리모컨의 편성표나 음성 검색에서 ‘TV조선2’를 찾으면 가장 빨라요.</p>
+<h2>TV 말고 다시 보려면</h2><ul><li><b>한 회 전체:</b> ${ext(SRC.vod[1], 'TV CHOSUN 홈페이지 다시보기')}에 회차별로 올라와요. 무제한 이용권은 월 6,600원이에요.</li><li><b>좋아하는 가수의 무대만:</b> ${ext('https://www.youtube.com/@missnmr', '유튜브 미스&amp;미스터트롯')}에서 무대 영상을 볼 수 있어요.</li><li><b>누가 무슨 노래를 불렀는지:</b> <a href="/singers/">참가자 87팀</a>에서 이름을 찾으면 나와요.</li></ul>
+<h2>재방송으로는 문자투표를 할 수 없어요</h2><p>지난 시즌 문자투표는 생방송 중에 보낸 것만 들어갔어요. 준결승과 결승은 본방송으로 보세요.</p>`,
+  faq: [['본방송은 언제 하나요?', '매주 목요일 밤 10시, TV CHOSUN에서 해요.'], ['재방송 시간은 매주 같나요?', '아니요. 요일과 시간이 주마다 달라요. 이 화면은 매일 아침 공식 편성표를 다시 확인해요.']]});
+
 const allFaq = [...homeFaq,
   ['이 사이트에서 바로 투표되나요?', '아니요. 이곳은 안내만 하고, 투표는 공식 화면에서 해요. 회원가입이나 개인정보도 받지 않아요.'],
   ['참가자는 모두 몇 명인가요?', '87팀이에요. 쌍둥이나 밴드처럼 여러 명이 한 팀인 경우가 있어서 사람 수로는 87명보다 많아요.'],
   ['박지후가 두 명인가요?', '네. 트로트 가수 2년 차인 <a href="/singers/박지후-현역/">현역 박지후</a>와 초등학생인 <a href="/singers/박지후-비현역/">비현역 박지후</a>가 있어요. 투표할 때 헷갈리지 마세요.'],
-  ['방송을 놓쳤어요.', `${ext(`${TV}/vod.cstv`, 'TV CHOSUN 다시보기')}에서 회차별로 볼 수 있어요.`],
+  ['방송을 놓쳤어요.', `${ext(`${TV}/vod.cstv`, 'TV CHOSUN 다시보기')}에서 회차별로 볼 수 있어요. TV로 볼 수 있는 시간은 <a href="/rerun/">재방송 시간표</a>에 있어요.`],
   ['글자를 크게 볼 수 있나요?', '화면 맨 아래 ‘글자 크기’에서 크게, 아주 크게를 고르세요. 다음에 와도 그대로예요.']];
 guide('/faq/', '자주 묻는 질문', {title: '미스터트롯4 투표 자주 묻는 질문', desc: '미스터트롯4 투표 장소와 시작일, 하루 횟수, 문자투표 요금, 동명이인 참가자까지 자주 묻는 질문을 모았습니다.', lead: '많이들 헷갈려 하는 것만 모았어요.', html: '', faq: allFaq, src: ['tv', 'week2', 'semi', 'wiki']});
 

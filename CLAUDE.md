@@ -14,6 +14,7 @@
 - **카카오톡 채널**: '트롯응원석' `https://pf.kakao.com/_UwxdkX` (12/25 개설, 관리자센터 business.kakao.com, 프로필 그림 `channel/profile.png`). 바꿀 때는 `kakao: 'https://pf.kakao.com/_채널코드'` (끝에 `/friend`를 붙이지 않음). 비어 있으면 채널 버튼은 '준비 중 + 달력 알림' 창을 띄움. 사주 채널(`_rrxoFX`)은 쓰지 않음
 - **투표가 열리면**: `vote: 'open'`, `voteUrl: '공식 투표 주소'`. 끝나면 `vote: 'closed'`
 - `checked`: 공식 정보를 다시 확인한 날
+- **재방송 시간표** (`/rerun/`): `schedule.mjs`가 TV CHOSUN 공식 편성표(TV조선·2·3, 8일치)를 읽어 `schedule.json`에 저장. 매일 아침 6시 20분 GitHub Actions가 다시 읽어 올리므로 손댈 것 없음(못 읽으면 저장된 파일로 만들고 Actions에 경고). 바로 고치려면 `node schedule.mjs` 뒤 push
 - 방송 뒤: 공식 '방송클립'을 보고 `singers.mjs`의 `stages`에 `[회차, 노래, 클립 번호]` 추가, 새 회차는 `build.mjs`의 `EPISODES`에 클립 주소의 회차 번호 추가
 
 ## 지킬 것 (사용자 지시)

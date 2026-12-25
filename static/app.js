@@ -28,6 +28,17 @@ if (save) {
   save.addEventListener('click', () => {on = !on; store.set('mine', on ? JSON.stringify({name: save.dataset.save, href: save.dataset.href}) : null); paint();});
 }
 
+// 재방송 시간표: 끝난 방송은 숨기고, 남은 것 가운데 맨 앞을 표시
+const tv = $('[data-tv]');
+if (tv) {
+  const run = () => {
+    const rows = $$('li', tv); rows.forEach(li => {li.hidden = +li.dataset.end <= Date.now(); li.classList.remove('soon');});
+    $$('section', tv).forEach(s => s.hidden = !$('li:not([hidden])', s));
+    const next = rows.find(li => !li.hidden); next?.classList.add('soon'); $('[data-tv-none]').hidden = !!next;
+  };
+  run(); setInterval(run, 60000);
+}
+
 // 참가자 찾기
 const list = $('#list');
 if (list) {

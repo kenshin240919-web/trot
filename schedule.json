@@ -1,0 +1,269 @@
+{
+ "checked": "2026-12-25",
+ "rows": [
+  {
+   "date": "2026-12-25",
+   "ch": "TV CHOSUN",
+   "ep": 2,
+   "start": "0010",
+   "end": "0050",
+   "rerun": false
+  },
+  {
+   "date": "2026-12-25",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "1000",
+   "end": "1200",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-25",
+   "ch": "TV CHOSUN",
+   "ep": 2,
+   "start": "1430",
+   "end": "1720",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-25",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "2040",
+   "end": "2310",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-26",
+   "ch": "TV CHOSUN",
+   "ep": 2,
+   "start": "1750",
+   "end": "1900",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-26",
+   "ch": "TV CHOSUN",
+   "ep": 2,
+   "start": "1950",
+   "end": "2110",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-26",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "2050",
+   "end": "2320",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-27",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "1120",
+   "end": "1350",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-27",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "1650",
+   "end": "1920",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-27",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "2100",
+   "end": "2330",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-28",
+   "ch": "TV CHOSUN3",
+   "ep": 1,
+   "start": "0900",
+   "end": "1100",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-28",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "1000",
+   "end": "1200",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-28",
+   "ch": "TV CHOSUN3",
+   "ep": 2,
+   "start": "2000",
+   "end": "2230",
+   "rerun": false
+  },
+  {
+   "date": "2026-12-28",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "2100",
+   "end": "2330",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-29",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "1000",
+   "end": "1200",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-29",
+   "ch": "TV CHOSUN2",
+   "ep": 1,
+   "start": "1700",
+   "end": "1900",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-29",
+   "ch": "TV CHOSUN3",
+   "ep": 2,
+   "start": "1800",
+   "end": "2000",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-29",
+   "ch": "TV CHOSUN2",
+   "ep": 2,
+   "start": "1900",
+   "end": "2130",
+   "rerun": false
+  },
+  {
+   "date": "2026-12-29",
+   "ch": "TV CHOSUN",
+   "ep": 2,
+   "start": "2200",
+   "end": "0050",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-30",
+   "ch": "TV CHOSUN2",
+   "ep": 2,
+   "start": "1000",
+   "end": "1200",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-30",
+   "ch": "TV CHOSUN",
+   "ep": 2,
+   "start": "1140",
+   "end": "1300",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-30",
+   "ch": "TV CHOSUN3",
+   "ep": 1,
+   "start": "1730",
+   "end": "1930",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-30",
+   "ch": "TV CHOSUN3",
+   "ep": 2,
+   "start": "1930",
+   "end": "2130",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-30",
+   "ch": "TV CHOSUN2",
+   "ep": 2,
+   "start": "2100",
+   "end": "2330",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-31",
+   "ch": "TV CHOSUN2",
+   "ep": 2,
+   "start": "1000",
+   "end": "1200",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-31",
+   "ch": "TV CHOSUN",
+   "ep": 2,
+   "start": "1430",
+   "end": "1600",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-31",
+   "ch": "TV CHOSUN3",
+   "ep": 1,
+   "start": "1800",
+   "end": "2000",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-31",
+   "ch": "TV CHOSUN2",
+   "ep": 2,
+   "start": "1900",
+   "end": "2100",
+   "rerun": true
+  },
+  {
+   "date": "2026-12-31",
+   "ch": "TV CHOSUN",
+   "ep": 3,
+   "start": "2200",
+   "end": "0030",
+   "rerun": false
+  },
+  {
+   "date": "2027-01-01",
+   "ch": "TV CHOSUN",
+   "ep": 3,
+   "start": "1430",
+   "end": "1720",
+   "rerun": true
+  },
+  {
+   "date": "2027-01-01",
+   "ch": "TV CHOSUN2",
+   "ep": 2,
+   "start": "1700",
+   "end": "1900",
+   "rerun": true
+  },
+  {
+   "date": "2027-01-01",
+   "ch": "TV CHOSUN2",
+   "ep": 2,
+   "start": "2040",
+   "end": "2310",
+   "rerun": true
+  },
+  {
+   "date": "2027-01-01",
+   "ch": "TV CHOSUN3",
+   "ep": 2,
+   "start": "2200",
+   "end": "0030",
+   "rerun": true
+  }
+ ]
+}
